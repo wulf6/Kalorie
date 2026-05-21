@@ -118,7 +118,6 @@ input:focus,textarea:focus{scroll-margin-bottom:120px}
 .macro-detail-modal{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:400;display:flex;align-items:center;justify-content:center;padding:20px}
 .macro-detail-card{background:var(--card);border-radius:24px;max-width:500px;width:100%;max-height:80vh;overflow-y:auto;padding:20px;border:1px solid var(--border)}
 
-/* TOAST BUBLINA */
 .sync-toast{
   position:fixed;
   bottom:100px;
@@ -154,7 +153,6 @@ input:focus,textarea:focus{scroll-margin-bottom:120px}
 </style>
 </head>
 <body>
-<!-- Splash screen -->
 <div id="splash" style="position:fixed;inset:0;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .4s">
   <div style="font-size:72px;margin-bottom:16px">🍽</div>
   <div style="color:#fff;font-size:24px;font-weight:800;letter-spacing:1px">Kalorie AI</div>
@@ -163,10 +161,8 @@ input:focus,textarea:focus{scroll-margin-bottom:120px}
 </div>
 <div id="app"></div>
 
-<!-- TOAST BUBLINA -->
 <div id="sync-toast" class="sync-toast"></div>
 
-<!-- MACRO DETAIL -->
 <div id="macro-detail-modal" style="display:none" class="macro-detail-modal" onclick="closeMacroDetail()">
   <div class="macro-detail-card" onclick="event.stopPropagation()">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
@@ -178,7 +174,6 @@ input:focus,textarea:focus{scroll-margin-bottom:120px}
   </div>
 </div>
 
-<!-- SCANNER -->
 <div id="scanner" style="display:none;position:fixed;inset:0;z-index:500;background:#000;flex-direction:column">
   <div style="position:relative;flex:1;overflow:hidden">
     <video id="scan-vid" muted playsinline style="width:100%;height:100%;object-fit:cover"></video>
@@ -201,7 +196,6 @@ input:focus,textarea:focus{scroll-margin-bottom:120px}
   </div>
 </div>
 
-<!-- CONFIRM MODAL -->
 <div id="modal" style="display:none" class="modal-overlay" onclick="closeModal()">
   <div class="sheet" onclick="event.stopPropagation()" style="text-align:center">
     <div id="modal-msg" style="color:var(--text);margin-bottom:20px;font-size:15px;line-height:1.5"></div>
@@ -212,7 +206,6 @@ input:focus,textarea:focus{scroll-margin-bottom:120px}
   </div>
 </div>
 
-<!-- ADD SHEET -->
 <div id="add-sheet" style="display:none" class="modal-overlay" onclick="if(event.target===this)closeAdd()">
   <div class="sheet" onclick="event.stopPropagation()">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-shrink:0">
@@ -228,7 +221,6 @@ input:focus,textarea:focus{scroll-margin-bottom:120px}
     </div>
     <div class="sheet-body">
 
-    <!-- AI -->
     <div id="panel-ai" style="display:none">
       <div id="ai-photo-area" style="margin-bottom:10px;border:2px dashed var(--border);border-radius:12px;padding:12px;text-align:center;cursor:pointer;transition:border-color .2s" onclick="document.getElementById('ai-photo-inp').click()" ondragover="event.preventDefault();this.style.borderColor='#6366f1'" ondragleave="this.style.borderColor=''" ondrop="event.preventDefault();handlePhotoDrop(event)">
         <input type="file" id="ai-photo-inp" accept="image/*" capture="environment" style="display:none" onchange="handlePhotoSelect(this)"/>
@@ -251,7 +243,6 @@ input:focus,textarea:focus{scroll-margin-bottom:120px}
       <button class="btn-pri" id="ai-btn" onclick="handleAI()">🤖 Analyzovat přes Gemini</button>
     </div>
 
-    <!-- Manual -->
     <div id="panel-manual">
       <div style="position:relative;margin-bottom:8px">
         <input class="inp" id="m-name" placeholder="Název jídla (zkus 'banán', 'kuřecí prsa'…)" oninput="onManualInput()" onkeydown="onManualKey(event)" autocomplete="off"/>
@@ -277,7 +268,6 @@ input:focus,textarea:focus{scroll-margin-bottom:120px}
       <button class="btn-pri" onclick="handleManual()">✅ Přidat</button>
     </div>
 
-    <!-- EAN -->
     <div id="panel-ean" style="display:none;flex-direction:column;gap:10px">
       <button onclick="openScanner()" style="padding:16px;background:var(--surface);border:2px solid #a5b4fc;border-radius:14px;color:#6366f1;font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px">
         <span style="font-size:22px">📷</span> Otevřít kameru
@@ -290,13 +280,11 @@ input:focus,textarea:focus{scroll-margin-bottom:120px}
       <div style="font-size:11px;color:var(--muted);text-align:center">Data z Open Food Facts · zdarma · bez API klíče</div>
     </div>
 
-    <!-- Moje jídla -->
     <div id="panel-saved" style="display:none;flex-direction:column;gap:10px">
       <div id="saved-view-list"></div>
       <button onclick="showCreateFood()" style="padding:12px;background:linear-gradient(135deg,#6366f1,#8b5cf6);border:none;border-radius:12px;color:#fff;font-weight:700;font-size:14px;cursor:pointer">+ Vytvořit nové jídlo</button>
     </div>
 
-    <!-- Editor vlastního jídla -->
     <div id="panel-foodeditor" style="display:none;flex-direction:column;gap:0;height:100%">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-shrink:0">
         <span style="font-weight:700;font-size:15px" id="editor-title">Nové jídlo</span>
@@ -324,7 +312,7 @@ input:focus,textarea:focus{scroll-margin-bottom:120px}
       </div>
     </div>
 
-    </div><!-- /sheet-body -->
+    </div>
     <div class="sheet-footer">
       <div id="add-err" style="display:none;padding:8px 12px;background:#fef2f2;border:1px solid #fca5a5;border-radius:8px;color:#ef4444;font-size:13px;margin-bottom:6px"></div>
       <div id="add-ok" style="display:none;padding:8px 12px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;color:#16a34a;font-size:13px"></div>
@@ -333,7 +321,6 @@ input:focus,textarea:focus{scroll-margin-bottom:120px}
 </div>
 
 <script>
-// ── Config & State ────────────────────────────────────────────────────────────
 const FOOD_DB = {};
 
 const TYPICAL_G = {
@@ -463,7 +450,6 @@ const GEMINI_PROMPT = `Odpověz POUZE tímto JSON formátem bez jakéhokoli dal�
 {"jidlo":"Název česky","porce_g":100,"kcal":100,"b":10,"s":10,"t":5,"vl":2}
 Doplň reálné hodnoty pro zadané jídlo. Vždy vrať validní JSON.`;
 
-// Pouze skutečné nápoje - tekutiny v ml
 const WATER_WORDS = [
   "voda","vody","mineralk","mineralka",
   "caj","cajek",
@@ -480,7 +466,6 @@ const WATER_WORDS = [
   "aperol","campari","vermouth","baileys","likér","liquer",
   "tea","water","drink"
 ];
-// Jídla která vypadají jako tekutina ale jsou v gramech
 const FOOD_NOT_DRINK = ["polevka","polévka","vyvár","vyvar","bujón","bujon","soup","kase","kaše","jogurt","tvaroh","puding","zmrzlina"];
 
 function isLiquid(name){
@@ -488,7 +473,6 @@ function isLiquid(name){
   if(FOOD_NOT_DRINK.some(w => k.includes(w))) return false;
   return WATER_WORDS.some(w => normKey(w) && k.includes(normKey(w)));
 }
-
 
 function normKey(s){
   return s.toLowerCase().trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g,"").trim();
@@ -530,7 +514,6 @@ let editMealKey = null;
 
 if(dark) document.body.classList.add("dark");
 
-// ── Výpočty ──────────────────────────────────────────────────────────────────
 function calcBMR(v,h,a,g){
   return g==="muz" ? 10*v+6.25*h-5*a+5 : 10*v+6.25*h-5*a-161;
 }
@@ -583,7 +566,6 @@ function ring(value, max, color, label, unit, big=false){
 }
 
 function render(){
-  // Ujisti se že smazané položky nejsou v entries
   entries = entries.filter(e => e !== undefined);
   const T  = totals();
   const tg = targets();
@@ -604,7 +586,6 @@ function render(){
     <button onclick="toggleDark()" style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:7px 10px;font-size:18px;flex-shrink:0">${dark?"☀️":"🌙"}</button>
   </div>`;
 
-  // ── TAB RECEPT ──
   if(tab==="recept"){
     const rTot = recipe.reduce((a,i)=>({k:a.k+i.k,b:a.b+i.b,s:a.s+i.s,t:a.t+i.t,g:a.g+i.g}),{k:0,b:0,s:0,t:0,g:0});
     html += `<div style="max-width:900px;margin:0 auto;padding:14px 16px">
@@ -659,7 +640,6 @@ function render(){
     </div>`;
   }
 
-  // ── TAB DNES ──
   if(tab==="dnes"){
     const actBurnToday = Math.round((ls("act_log",[])).filter(a=>a.d===TODAY()).reduce((s,e)=>s+(e.kcal||0),0));
     html += `<div style="max-width:900px;margin:0 auto;padding:14px 16px">
@@ -738,7 +718,6 @@ function render(){
     </div>`;
   }
 
-  // ── TAB HISTORIE ──
   if(tab==="historie"){
     const days = Object.entries(hist).sort(([a],[b])=>b.localeCompare(a));
     const chartDays = [];
@@ -771,14 +750,14 @@ function render(){
         '</div>'+
       '</div>';
     if(!days.length){
-      html += `<div class="card" style="padding:40px;text-align:center;color:var(--muted)">Zatím žádná historie.<br>Data se uloží po resetu dne.</div>`;
+      html += `<div class="card" style="padding:40px;text-align:center;color:var(--muted)">Zatím žádná historie.<br>Data se ukládají automaticky každý den.</div>`;
     } else {
       html += days.map(([date,items])=>{
         const dk=Math.round(items.reduce((a,e)=>a+(e.kcal||0),0));
         const db=items.reduce((a,e)=>a+(e.b||0),0);
         const ds=items.reduce((a,e)=>a+(e.s||0),0);
         const dt=items.reduce((a,e)=>a+(e.t||0),0);
-        const dw=items.filter(e=>e.isWater).reduce((a,e)=>a+(e.porce_g||0),0);
+        const dw=items.filter(e=>e.isWater||isLiquid(e.jidlo)).reduce((a,e)=>a+(e.porce_g||0),0);
         const open = expanded.has("h_"+date);
         return `<div class="card" style="margin-bottom:10px">
           <div onclick="toggleExpand('h_${date}')" style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer">
@@ -804,7 +783,6 @@ function render(){
     html += `</div>`;
   }
 
-  // ── TAB AKTIVITY ──
   if(tab==="aktivity"){
     const ACTIVITIES = [
       ["🚶 Chůze (pomalá, 4km/h)",3.5],["🚶 Chůze (rychlá, 6km/h)",5.0],
@@ -880,7 +858,6 @@ function render(){
     </div>`;
   }
 
-  // ── TAB PROFIL ──
   if(tab==="profil"){
     const tg2 = targets();
     html += `<div id="profil-container" style="max-width:500px;margin:0 auto;padding:14px">
@@ -979,22 +956,18 @@ function render(){
 
     if(profTab==="api"){
       const keyStatus = profile.geminiKey && profile.geminiKey.length > 10;
-      const syncOk = true; // vždy zobraz sync sekci
+      const syncOk = true;
       html += `<div class="card" style="padding:20px;display:flex;flex-direction:column;gap:16px">
         <div style="font-size:13px;color:var(--muted);line-height:1.8">
           🤖 <b>Gemini AI</b> – analýza jídel volným textem<br>
           📷 <b>Čárové kódy</b> – zdarma bez klíče<br>
           ☁️ <b>Sync</b> – vlastní backend na Render
         </div>
-
-        <!-- DB status -->
         <div style="padding:10px 14px;background:${Object.keys(FOOD_DB).length>100?'#f0fdf4':'#fef9ec'};border:1px solid ${Object.keys(FOOD_DB).length>100?'#bbf7d0':'#fde68a'};border-radius:10px;font-size:13px">
           ${Object.keys(FOOD_DB).length>100
             ?'✅ Databáze: <b>'+Object.keys(FOOD_DB).length+'</b> potravin načteno'
             :'⚠️ Databáze se načítá… ('+Object.keys(FOOD_DB).length+' položek)'}
         </div>
-
-        <!-- Gemini klíč -->
         <div style="padding:12px 14px;background:${keyStatus?"#f0fdf4":"#fef9ec"};border:1px solid ${keyStatus?"#bbf7d0":"#fde68a"};border-radius:12px;display:flex;align-items:center;gap:10px">
           <span style="font-size:22px">${keyStatus?"✅":"⚠️"}</span>
           <div>
@@ -1012,28 +985,20 @@ function render(){
           </div>
           <div id="api-test-result" style="display:none;margin-top:8px;padding:8px 12px;border-radius:8px;font-size:13px"></div>
         </div>
-
-        <!-- ☁️ SYNC - NOVÝ -->
         <div style="padding:14px;background:var(--surface);border-radius:12px;border:1px solid ${syncOk?"#bbf7d0":"var(--border)"}">
           <div style="font-weight:700;font-size:13px;margin-bottom:4px">☁️ Sync mezi zařízeními</div>
           <div style="font-size:11px;color:var(--muted);margin-bottom:12px;line-height:1.6">
             Zadej stejné <b>uživatelské jméno</b> na PC i Androidu → data se sdílí automaticky.
           </div>
-
           <label style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.05em;display:block;margin-bottom:4px">UŽIVATELSKÉ JMÉNO</label>
           <input class="inp" type="text" id="sync-username" placeholder="např. wulf6" style="margin-bottom:10px;font-size:14px;font-weight:600" autocomplete="off" autocapitalize="off" spellcheck="false"/>
-
-
-
           <button onclick="saveSyncConfig()" style="width:100%;padding:11px;background:linear-gradient(135deg,#0ea5e9,#0284c7);border:none;border-radius:10px;color:#fff;font-weight:700;font-size:13px;cursor:pointer">💾 Uložit a synchronizovat</button>
-
           ${syncOk
             ?`<div style="font-size:11px;color:#16a34a;margin-top:8px;padding:8px 10px;background:#f0fdf4;border-radius:8px">
                 ✅ Sync aktivní · <b>${profile.syncUsername}</b><br>
                 <span style="color:var(--muted)">Stejné jméno zadej na Androidu pro sdílení dat</span>
               </div>`
             :`<div style="font-size:11px;color:var(--muted);margin-top:6px">Data se ukládají jen lokálně dokud nezadáš jméno a URL.</div>`}
-
           <div id="sync-status-line" style="font-size:11px;color:var(--muted);margin-top:8px;padding:5px 10px;background:var(--surface);border-radius:8px;text-align:center">${localStorage.getItem("last_sync_status")||"Čekám na sync…"}</div>
           ${syncOk?`<div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">
             <div style="display:flex;gap:8px">
@@ -1045,9 +1010,6 @@ function render(){
             <button onclick="forceDownload()" style="width:100%;padding:9px;background:#ef4444;border:none;border-radius:10px;color:#fff;font-weight:600;font-size:13px;cursor:pointer">📥 Stáhnout profil ze serveru (přepíše lokální)</button>
           </div>`:""}
         </div>
-
-
-
         <div style="background:linear-gradient(135deg,rgba(99,102,241,.08),rgba(139,92,246,.08));border:1px solid #a5b4fc;border-radius:12px;padding:16px">
           <div style="font-weight:700;font-size:13px;margin-bottom:4px">📋 Denní report</div>
           <div style="font-size:11px;color:var(--muted);margin-bottom:12px;line-height:1.6">Přehled všeho co jsi dnes snědl — všechny hodnoty. Kopírovat nebo stáhnout.</div>
@@ -1061,14 +1023,10 @@ function render(){
 
     if(profTab==="vaha"){
       const weightLog = ls("weight_log", []).filter(e => !e._del);
-      // Zobraz datum - použij displayD pokud existuje (nový formát), jinak d
       const sortedW = [...weightLog].sort((a,b)=>a.d.localeCompare(b.d)).map(e=>({...e, _showD: e.displayD||e.d.slice(0,10)}));
       const lastW = sortedW[sortedW.length-1];
       const firstW = sortedW[0];
       const wDiff = (sortedW.length>1) ? (lastW.w - firstW.w).toFixed(1) : null;
-      const maxW = sortedW.length ? Math.max(...sortedW.map(e=>e.w)) : (profile.vaha||80);
-      const minW = sortedW.length ? Math.min(...sortedW.map(e=>e.w)) : (profile.vaha||80);
-      const chartW = sortedW.slice(-30);
       html += `<div class="card" style="padding:20px;margin-bottom:12px">
         <div style="font-weight:700;font-size:14px;margin-bottom:14px">Zaznamenat váhu</div>
         <div style="display:flex;gap:8px;align-items:center">
@@ -1136,7 +1094,6 @@ function render(){
   const splash = document.getElementById("splash");
   if(splash && splash.style.display!=="none"){ splash.style.opacity=0; setTimeout(()=>splash.style.display="none",400); }
   
-  // Vždy explicitně nastav hodnoty profil inputů
   requestAnimationFrame(()=>{
     ["vyska","vaha","cilVaha","vek"].forEach(key=>{
       const el = document.getElementById("prof-inp-"+key);
@@ -1148,18 +1105,13 @@ function render(){
 
   const keyInp = document.getElementById("gemini-key-inp");
   if(keyInp && profile.geminiKey) keyInp.value = profile.geminiKey;
-  const proxyInp = document.getElementById("proxy-url-inp");
-  if(proxyInp && profile.proxyUrl) proxyInp.value = profile.proxyUrl;
-  // ── Předvyplnění sync polí ──
   const syncUsernameInp = document.getElementById("sync-username");
   if(syncUsernameInp && profile.syncUsername) syncUsernameInp.value = profile.syncUsername;
-
 }
 
 function entryHTML(e){ if(e._del) return ""; 
   const open = expanded.has(e.id);
   const icon = e.source==="barcode"?"📦":e.source==="recept"?"👨‍🍳":e.source==="moje"?"⭐":e.source==="manual"?"✏️":"🤖";
-  const isMoje = e.source==="moje" || e.source==="recept";
   return `<div class="entry">
     <div onclick="toggleExpand(${e.id})" style="padding:12px 14px;display:flex;align-items:center;gap:12px;cursor:pointer">
       <span style="font-size:20px">${icon}</span>
@@ -1222,50 +1174,6 @@ function applyGram(id){
   syncWithServer({});
 }
 
-function removeIngFromEntry(entryId, ingIdx){
-  entries = entries.map(e=>{
-    if(e.id!==entryId) return e;
-    const slozky = [...(e.slozky||[])];
-    const removed = slozky.splice(ingIdx,1)[0];
-    return {...e, slozky, kcal:Math.max(0,(e.kcal||0)-(removed.k||0)), b:Math.max(0,(e.b||0)-(removed.b||0)), s:Math.max(0,(e.s||0)-(removed.s||0)), t:Math.max(0,(e.t||0)-(removed.t||0)), vl:Math.max(0,(e.vl||0)-(removed.vl||0)), porce_g:Math.max(0,(e.porce_g||0)-(removed.g||0))};
-  });
-  sv("ent_"+TODAY(), entries);
-  render();
-}
-
-let _inlineMatches = {};
-function onInlineIngInput(inp, entryId){
-  const q = normKey(inp.value);
-  if(q.length < 2){ hideGlobalSuggest(); return; }
-  const matches = Object.entries(FOOD_DB).filter(([k])=>k.includes(q)).slice(0,8).map(([,e])=>e);
-  showGlobalSuggest(inp, matches, (entry) => {
-    const nameInp = document.getElementById("add-ing-name-"+entryId);
-    const gInp = document.getElementById("add-ing-g-"+entryId);
-    if(nameInp) nameInp.value = entry[0];
-    if(gInp) gInp.value = getTypicalGrams(entry[0]);
-    hideGlobalSuggest();
-  });
-}
-function hideInlineSug(entryId){ const sug = document.getElementById("inline-sug-"+entryId); if(sug) sug.style.display="none"; }
-
-function addIngToEntry(entryId){
-  const nameEl = document.getElementById("add-ing-name-"+entryId);
-  const gEl = document.getElementById("add-ing-g-"+entryId);
-  if(!nameEl||!gEl) return;
-  const name = nameEl.value.trim(); if(!name) return;
-  const g = parseFloat(gEl.value)||100;
-  const found = lookupLocal(name);
-  const entry = found||[name,0,0,0,0,0];
-  const r = g/100;
-  const newIng = {id:Date.now()+Math.random(), j:entry[0]||name, g, k:entry[1]*r, b:entry[2]*r, s:entry[3]*r, t:entry[4]*r, vl:(entry[5]||0)*r};
-  entries = entries.map(e=>{
-    if(e.id!==entryId) return e;
-    return {...e, slozky:[...(e.slozky||[]),newIng], kcal:(e.kcal||0)+newIng.k, b:(e.b||0)+newIng.b, s:(e.s||0)+newIng.s, t:(e.t||0)+newIng.t, vl:(e.vl||0)+newIng.vl, porce_g:(e.porce_g||0)+g};
-  });
-  sv("ent_"+TODAY(), entries);
-  render();
-}
-
 function toggleExpand(id){ expanded.has(id)?expanded.delete(id):expanded.add(id); render(); }
 function removeEntry(id){ entries=entries.map(e=>String(e.id)===String(id)?{...e,_del:true,_t:Date.now()}:e); sv("ent_"+TODAY(),entries); render(); scheduleSync(); }
 function setTab(t){ tab=t; render(); }
@@ -1296,21 +1204,8 @@ async function testApiKey(){
     else { res_el.style.background="#fef2f2"; res_el.style.border="1px solid #fca5a5"; res_el.style.color="#ef4444"; res_el.textContent="❌ Chyba "+r.status; }
   } catch(e) { res_el.style.background="#fef9ec"; res_el.style.border="1px solid #fde68a"; res_el.style.color="#92400e"; res_el.textContent="⚠️ Nelze se připojit."; }
 }
-function saveProxyUrl(){ const inp=document.getElementById("proxy-url-inp"); if(!inp)return; const url=inp.value.trim().replace(/\/$/,""); profile={...profile,proxyUrl:url}; sv("prof2",profile); setToast(url?"✓ Proxy uložena!":"Proxy smazána"); render(); }
-function clearProxy(){ profile={...profile,proxyUrl:""}; sv("prof2",profile); setToast("Proxy smazána"); render(); }
-function setFontSize(size){ profile={...profile,fontSize:size}; sv("prof2",profile); applyFontSize(size); render(); }
-function applyFontSize(size){
-  const scale = parseFloat(size)/1.0;
-  document.documentElement.style.setProperty("--fs-xs",   (10*scale)+"px");
-  document.documentElement.style.setProperty("--fs-sm",   (12*scale)+"px");
-  document.documentElement.style.setProperty("--fs-base", (14*scale)+"px");
-  document.documentElement.style.setProperty("--fs-md",   (15*scale)+"px");
-  document.documentElement.style.setProperty("--fs-lg",   (16*scale)+"px");
-  document.documentElement.style.setProperty("--fs-xl",   (18*scale)+"px");
-  document.documentElement.style.setProperty("--fs-xxl",  (24*scale)+"px");
-}
 function clearApiKey(){ profile={...profile,geminiKey:"",geminiKeyTs:Date.now()}; sv("prof2",profile); setToast("Klíč smazán"); render(); }
-function confirmReset(){ showModal("Uložit dnešní jídla do historie a začít nový den?",()=>{ if(entries.length>0){hist[TODAY()]=entries;sv("hist2",hist);} entries=[]; sv("ent_"+TODAY(),entries); render(); scheduleSync(); }); }
+function confirmReset(){ showModal("Uložit dnešní jídla do historie a začít nový den?",()=>{ if(entries.length>0){hist[TODAY()]=entries.filter(e=>!e._del);sv("hist2",hist);} entries=[]; sv("ent_"+TODAY(),entries); render(); scheduleSync(); }); }
 function showModal(msg,cb){ document.getElementById("modal-msg").innerHTML=msg; document.getElementById("modal").style.display="flex"; modalCb=cb; }
 function closeModal(){ document.getElementById("modal").style.display="none"; modalCb=null; }
 function modalYes(){ if(modalCb)modalCb(); closeModal(); }
@@ -1424,7 +1319,6 @@ async function forceUpload(){
 
 let _aiMatches=[];
 function onAiInput(){ const inp=document.getElementById("ai-input"); const q=normKey(inp.value); if(q.length<2){hideGlobalSuggest();return;} const matches=Object.entries(FOOD_DB).filter(([k])=>k.includes(q)).slice(0,8).map(([,e])=>e); showGlobalSuggest(inp,matches,(entry)=>{inp.value=entry[0];hideGlobalSuggest();const gInp=document.getElementById("ai-g");if(gInp)gInp.value=getTypicalGrams(entry[0]);}); }
-function handleDB(){ const txt=document.getElementById("ai-input").value.trim(); if(!txt){showErr("Zadej název.");return;} const g=parseFloat(document.getElementById("ai-g").value)||100; const found=lookupLocal(txt); if(found){addEntry(makeEntry(found,g));document.getElementById("ai-input").value="";hideGlobalSuggest();showOk(found[0]+" přidáno");setTimeout(closeAdd,1200);}else{showErr("Nenalezeno v DB. Zkus AI.");} }
 
 let _photoBase64=null, _photoMime="image/jpeg";
 function handlePhotoSelect(inp){ const file=inp.files[0]; if(!file)return; loadPhoto(file); }
@@ -1503,7 +1397,6 @@ async function handleScanFile(inp){
   reader.readAsDataURL(file);
 }
 
-// ── Open Food Facts vyhledávání ──────────────────────────────────────────────
 async function searchOpenFoodFacts(query){
   try {
     const url = `https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(query)}&search_simple=1&action=process&json=1&lc=cs&cc=cz&page_size=5`;
@@ -1521,7 +1414,7 @@ async function searchOpenFoodFacts(query){
         const t = parseFloat((n.fat_100g||0).toFixed(1));
         const vl = parseFloat((n.fiber_100g||0).toFixed(1));
         if(!kcal && !b && !s && !t) return null;
-        return [name, kcal, b, s, t, vl, "off"]; // "off" = Open Food Facts
+        return [name, kcal, b, s, t, vl, "off"];
       })
       .filter(Boolean);
   } catch(e) {
@@ -1565,12 +1458,8 @@ function onManualInput(){
   document.getElementById("m-autofill-info").style.display="none"; 
   const q=inp.value.trim();
   if(q.length<2){hideGlobalSuggest();return;} 
-  
-  // Okamžitě zobraz lokální výsledky
   const localMatches=searchDB(q,6);
   if(localMatches.length) showGlobalSuggest(inp,localMatches,selectManualSug);
-  
-  // Po 600ms přidej výsledky z Open Food Facts
   clearTimeout(_manualSearchTimeout);
   _manualSearchTimeout=setTimeout(async()=>{
     const offMatches = await searchOpenFoodFacts(q);
@@ -1584,7 +1473,6 @@ function fillManualFromEntry(entry,g){ const r=(parseFloat(g)||100)/100; const l
 function onManualGrams(){ if(!_currentManualEntry)return; const g=parseFloat(document.getElementById("m-g")?.value)||100; fillManualFromEntry(_currentManualEntry,g); }
 function onManualKey(ev){ if(ev.key==="Escape"){hideGlobalSuggest();return;} if(ev.key==="Enter"){ev.preventDefault();hideGlobalSuggest();handleManual();} }
 function handleManual(){ const name=document.getElementById("m-name").value.trim();if(!name){showErr("Zadej název.");return;}   const liquid=isLiquid(name); const g=parseFloat(document.getElementById("m-g").value)||(liquid?250:100); const kcal=parseFloat(document.getElementById("m-kcal").value)||0; if(!liquid&&!kcal){showErr("Zadej kalorie.");return;} addEntry({jidlo:name,porce_g:g,kcal,b:parseFloat(document.getElementById("m-b").value)||0,s:parseFloat(document.getElementById("m-s").value)||0,t:parseFloat(document.getElementById("m-t").value)||0,vl:parseFloat(document.getElementById("m-vl").value)||0,isWater:liquid,source:"manual"});
-  // Vyčisti formulář
   ["m-name","m-kcal","m-b","m-s","m-t","m-vl"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
   document.getElementById("m-g").value="100";
   document.getElementById("m-autofill-info").style.display="none";
@@ -1627,213 +1515,41 @@ function requestNotifications(){ if(!("Notification"in window)){setToast("Notifi
 function disableNotifications(){ updProf("notifEnabled",false);setToast("Notifikace vypnuty"); }
 function scheduleNotification(){ if(!profile.notifEnabled||Notification.permission!=="granted")return; const now=new Date(),next=new Date(); next.setHours(20,0,0,0);if(next<=now)next.setDate(next.getDate()+1); setTimeout(()=>{const T=totals();new Notification("🍽 Kalorie AI",{body:`Dnes: ${Math.round(T.kcal)} kcal | B:${T.b.toFixed(0)}g S:${T.s.toFixed(0)}g T:${T.t.toFixed(0)}g`,icon:"icon.svg"});scheduleNotification();},next-now); }
 
-// ── NOVÝ BACKEND SYNC ─────────────────────────────────────────────────────────
+// ── BACKEND SYNC ──────────────────────────────────────────────────────────────
 function getDeviceId(){ let id=localStorage.getItem("device_id");if(!id){id=crypto.randomUUID();localStorage.setItem("device_id",id);}return id; }
 const DEVICE_ID = getDeviceId();
 let syncTimeout = null;
 
-async function syncWithServer(push={}, _retry=false){
-  const backendUrl = BACKEND_URL;
-  const username = (localStorage.getItem("_sync_username") || profile.syncUsername || "").trim();
-  if(!username){ return; }
-
-  // Zobraz "probouzím server" pokud byl dlouho neaktivní
-  const lastSync = ls("last_sync_time", 0);
-  const wasAsleep = (Date.now() - lastSync) > 10 * 60 * 1000; // 10 minut
-  if(wasAsleep && !_retry) setToast("⏳ Probouzím server…");
-  else if(!_retry) setToast("🔄 Synchronizuji…");
-
-  try{
-    const today = TODAY();
-    // Vždy pošli aktuální lokální jídla - backend merguje
-    const body = {
-      device_id: DEVICE_ID,
-      username: username,
-      profile: {...profile, _profileTs: profile._profileTs || 0},
-      entries: {[today]: entries},
-      history: hist,
-      receptar: ls("saved_foods",[]),
-      aktivity: ls("act_log",[]),
-      weight_log: ls("weight_log",[])
-    };
-
-    const controller = new AbortController();
-    const timeout = setTimeout(()=>controller.abort(), 30000); // 30s timeout
-
-    const resp = await fetch(backendUrl+"/sync", {
-      method: "POST",
-      headers: {"Content-Type":"application/json"},
-      body: JSON.stringify(body),
-      signal: controller.signal
-    });
-    clearTimeout(timeout);
-
-    if(!resp.ok) throw new Error("HTTP "+resp.status);
-    const data = await resp.json();
-
-    // Aplikuj profil ze serveru - server má přednost pro všechna data
-    if(data.profile && Object.keys(data.profile).length > 0){
-      const localUsername = localStorage.getItem("_sync_username") || profile.syncUsername || "";
-      // Gemini klíč - vyhraje novější timestamp
-      const localTs = profile.geminiKeyTs || 0;
-      const serverTs = data.profile.geminiKeyTs || 0;
-      const winningKey = serverTs >= localTs
-        ? (data.profile.geminiKey || profile.geminiKey || "")
-        : (profile.geminiKey || data.profile.geminiKey || "");
-      const winningKeyTs = Math.max(localTs, serverTs);
-
-      // Vezmi vše ze serveru, zachovej jen lokální sync nastavení a gemini klíč
-      const newProfile = {
-        ...data.profile,
-        geminiKey: winningKey,
-        geminiKeyTs: winningKeyTs,
-        backendUrl: BACKEND_URL,
-        syncUsername: localUsername,
-      };
-      sv("prof2", newProfile);
-      // Načti znovu z localStorage - stejně jako jídla
-      profile = ls("prof2", newProfile);
-      if(profile.fontSize) applyFontSize(profile.fontSize);
-    }
-
-    // Aplikuj historii - remote má přednost pro starší dny
-    if(data.history){
-      hist = {...hist, ...data.history}; // remote přepisuje lokální (správně!)
-      sv("hist2", hist);
-    }
-
-    // Přijmi VŠECHNY záznamy pro dnešek ze serveru (merge)
-    if(data.entries){
-      const remoteToday = data.entries[today] || [];
-      if(remoteToday.length > 0){
-        const localIds = new Set(entries.map(e=>e.id));
-        const newFromRemote = remoteToday.filter(e=>!localIds.has(e.id));
-        if(newFromRemote.length){
-          entries = [...entries, ...newFromRemote];
-          sv("ent_"+today, entries);
-        }
-      }
-    }
-
-    // Přijmi nová uložená jídla
-    if(data.receptar && data.receptar.length > 0){
-      const localSaved = ls("saved_foods",[]);
-      const localNames = new Set(localSaved.map(f=>f.jidlo));
-      const newFoods = data.receptar.filter(f=>!localNames.has(f.jidlo));
-      if(newFoods.length) sv("saved_foods",[...localSaved,...newFoods]);
-    }
-
-    // Vyčisti staré _del záznamy (starší než 24h) - nepotřebujeme je dál
-    const oneDayAgo = Date.now() - 86400000;
-    entries = entries.filter(e => !e._del || (e._t||0) > oneDayAgo);
-    sv("ent_" + today, entries);
-    sv("last_sync_time", Date.now());
-    // Vynutit znovu načtení profilu - resetuj inputy
-    if(profTab === "zakladni" || profTab === "hubnuti"){
-      profTab = profTab; // zachovej tab ale vynutí render
-    }
-    render(); // vždy překresli po syncu
-    // Explicitně nastav hodnoty profil inputů (prohlížeč si pamatuje staré hodnoty)
-    ["vyska","vaha","cilVaha","vek"].forEach(key=>{
-      const el = document.getElementById("prof-inp-"+key);
-      if(el) el.value = profile[key] || "";
-    });
-    // Aktualizuj všechny inputy v API sekci
-    const _keyInp = document.getElementById("gemini-key-inp");
-    if(_keyInp && profile.geminiKey) _keyInp.value = profile.geminiKey;
-    const _proxyInp = document.getElementById("proxy-url-inp");
-    if(_proxyInp) _proxyInp.value = profile.proxyUrl || "";
-    const _syncUser = document.getElementById("sync-username");
-    if(_syncUser) _syncUser.value = profile.syncUsername || "";
-    const _syncBackend = document.getElementById("sync-backend-url");
-    if(_syncBackend) _syncBackend.value = profile.backendUrl || "";
-    const _vodaInp = document.querySelector("input[onblur*='vodaCil']");
-    if(_vodaInp) _vodaInp.value = profile.vodaCil || Math.round((profile.vaha||80)*35);
-    setSyncStatus("☁️ " + new Date().toLocaleTimeString("cs-CZ",{hour:"2-digit",minute:"2-digit"}) + " · " + entries.filter(e=>!e._del).length + " jídel · váha: " + profile.vaha + "kg");
-  }catch(e){
-    console.warn("Sync chyba:", e.message);
-    if(e.name === "AbortError"){
-      // Server se probouzel, zkus znovu po 5s
-      if(!_retry){
-        setToast("⏳ Server se probouzí, čekám…");
-        setTimeout(()=>syncWithServer({}, true), 5000);
-      } else {
-        setToast("⚠️ Server nereaguje – zkus znovu");
-      }
-    } else {
-      setToast("⚠️ Sync selhal: "+e.message);
-    }
-  }
-}
-
-// scheduleSync defined below with dirty tracking
-
-function saveSyncConfig(){
-  const username = (document.getElementById("sync-username")||{}).value?.trim();
-  if(!username){ setToast("Zadej uživatelské jméno"); return; }
-  localStorage.setItem("_sync_username", username);
-  profile = {...profile, syncUsername: username, backendUrl: BACKEND_URL};
-  sv("prof2", profile);
-  render();
-  testSync(username);
-}
-
 async function doSync(){
   const username = (localStorage.getItem("_sync_username") || profile.syncUsername || "").trim();
-  if(!username) return;
-  setSyncStatus("🔄 Synchronizuji…");
-
+  if(!username){ return; }
   const today = TODAY();
-
   try {
-    // KROK 1: Stáhni kompletní data ze serveru
     const getR = await fetch(BACKEND_URL + "/data/user_" + username.toLowerCase());
     if(!getR.ok) throw new Error("GET " + getR.status);
     const serverData = await getR.json();
 
-    // KROK 2: Profil merge - novější _profileTs vyhraje
     if(serverData.profile && Object.keys(serverData.profile).length > 0){
       const serverTs = serverData.profile._profileTs || 0;
       const localTs = profile._profileTs || 0;
       const localUsername = localStorage.getItem("_sync_username") || profile.syncUsername || "";
       const serverKeyTs = serverData.profile.geminiKeyTs || 0;
       const localKeyTs = profile.geminiKeyTs || 0;
-      // Gemini klíč: vyhraje ten s novějším timestampem
       const winningKey = localKeyTs >= serverKeyTs
         ? (profile.geminiKey || serverData.profile.geminiKey || "")
         : (serverData.profile.geminiKey || profile.geminiKey || "");
       const winningKeyTs = Math.max(localKeyTs, serverKeyTs);
 
-      if(serverTs > localTs){
-        // Server je novější → přijmi server profil (jiné zařízení změnilo data)
-        profile = {
-          ...serverData.profile,
-          geminiKey: winningKey,
-          geminiKeyTs: winningKeyTs,
-          backendUrl: BACKEND_URL,
-          syncUsername: localUsername,
-        };
-        sv("prof2", profile);
-        if(profile.fontSize) applyFontSize(profile.fontSize);
-      } else if(localTs === 1 || localTs === 0){
-        // Nové zařízení bez profilu → přijmi ze serveru
-        profile = {
-          ...serverData.profile,
-          geminiKey: winningKey,
-          geminiKeyTs: winningKeyTs,
-          backendUrl: BACKEND_URL,
-          syncUsername: localUsername,
-        };
+      if(serverTs > localTs || localTs <= 1){
+        profile = { ...serverData.profile, geminiKey: winningKey, geminiKeyTs: winningKeyTs, backendUrl: BACKEND_URL, syncUsername: localUsername };
         sv("prof2", profile);
         if(profile.fontSize) applyFontSize(profile.fontSize);
       } else {
-        // Lokální profil je stejně starý nebo novější → zachovej, ale aktualizuj Gemini klíč
         profile = {...profile, geminiKey: winningKey, geminiKeyTs: winningKeyTs};
         sv("prof2", profile);
       }
     }
 
-    // KROK 3: Jídla - merge podle _t
     const serverToday = (serverData.entries || {})[today] || [];
     const localMap = new Map(entries.map(e => [String(e.id), e]));
     for(const se of serverToday){
@@ -1842,37 +1558,9 @@ async function doSync(){
       if(!local) localMap.set(key, se);
       else if((se._t||0) > (local._t||0)) localMap.set(key, se);
     }
-    const mergedEntries = Array.from(localMap.values());
-    entries = mergedEntries;
+    entries = Array.from(localMap.values());
     sv("ent_" + today, entries);
 
-    // KROK 4: Váha - merge podle data a _t, respektuj soft-delete
-    {
-      const localW = ls("weight_log", []);
-      const serverW = serverData.weight_log || [];
-      // Vytvoř mapu lokálních záznamů podle data
-      const localMap = new Map(localW.map(e => [e.d, e]));
-      // Přidej ze serveru jen záznamy které lokálně neexistují NEBO server je novější
-      for(const sw of serverW){
-        const local = localMap.get(sw.d);
-        if(!local){
-          // Lokálně neexistuje - přidej ze serveru (pokud není smazaný)
-          if(!sw._del) localMap.set(sw.d, {...sw, _t: sw._t||1});
-        } else {
-          // Existuje na obou - vyhraje novější _t
-          if((sw._t||0) > (local._t||0)) localMap.set(sw.d, sw);
-          // Pokud lokální má _del a je novější → zachovej _del (smazáno lokálně)
-        }
-      }
-      const mergedW = Array.from(localMap.values())
-        .filter(e => !e._del) // zobraz jen nesmazané
-        .sort((a,b) => a.d.localeCompare(b.d));
-      // Ulož včetně smazaných pro sync (aby se přeneslo na server)
-      const fullW = Array.from(localMap.values()).sort((a,b) => a.d.localeCompare(b.d));
-      sv("weight_log", fullW);
-    }
-
-    // KROK 5: Aktivity - merge podle id a _t
     if(serverData.aktivity && serverData.aktivity.length){
       const localA = ls("act_log", []);
       const mergedA = [...localA];
@@ -1884,7 +1572,6 @@ async function doSync(){
       sv("act_log", mergedA);
     }
 
-    // KROK 6: Receptář
     if(serverData.receptar && serverData.receptar.length){
       const local = ls("saved_foods", []);
       const names = new Set(local.map(f => f.jidlo));
@@ -1892,41 +1579,31 @@ async function doSync(){
       if(newF.length) sv("saved_foods", [...local, ...newF]);
     }
 
-    // KROK 7: Historie
-    if(serverData.history){
-      hist = {...hist, ...serverData.history};
-      sv("hist2", hist);
-    }
+    if(serverData.history){ hist = {...hist, ...serverData.history}; sv("hist2", hist); }
 
-    // KROK 8: Odešli merged data na server
     const postR = await fetch(BACKEND_URL + "/sync", {
       method: "POST",
       headers: {"Content-Type": "application/json"},
       body: JSON.stringify({
-        device_id: DEVICE_ID,
-        username: username,
+        device_id: DEVICE_ID, username,
         profile: {...profile, _profileTs: profile._profileTs || Date.now()},
-        entries: {[today]: mergedEntries},
+        entries: {[today]: entries},
         history: hist,
         receptar: ls("saved_foods", []),
         aktivity: ls("act_log", []),
-        weight_log: ls("weight_log", []) // po mergu obsahuje záznamy z obou zařízení
+        weight_log: ls("weight_log", [])
       })
     });
-
     if(!postR.ok) throw new Error("POST " + postR.status);
 
-    // Vyčisti staré _del záznamy
     const oneDayAgo = Date.now() - 86400000;
     entries = entries.filter(e => !e._del || (e._t||0) > oneDayAgo);
     sv("ent_" + today, entries);
-
     sv("last_sync_time", Date.now());
     _dirty = false;
     _lastSyncHash = _stateHash();
     render();
 
-    // Explicitně nastav hodnoty profil inputů po syncu (prohlížeč si pamatuje staré hodnoty)
     requestAnimationFrame(()=>{
       ["vyska","vaha","cilVaha","vek"].forEach(key=>{
         const el = document.getElementById("prof-inp-"+key);
@@ -1936,58 +1613,41 @@ async function doSync(){
       if(ki){ ki.value = ""; ki.value = profile.geminiKey || ""; }
       const su = document.getElementById("sync-username");
       if(su){ su.value = ""; su.value = profile.syncUsername || ""; }
-      const vi = document.querySelector("input[onblur*='vodaCil']");
-      if(vi){ vi.value = ""; vi.value = profile.vodaCil || Math.round((profile.vaha||80)*35); }
-      // Makra inputy (mají id prof-inp-macroBilk atd.)
-      ["macroBilk","macroTuky","macroSach","macroVlak"].forEach(key=>{
-        const el = document.getElementById("prof-inp-"+key);
-        if(el && profile[key] != null){ el.value = ""; el.value = profile[key]; }
-      });
     });
 
     setSyncStatus("☁️ " + new Date().toLocaleTimeString("cs-CZ",{hour:"2-digit",minute:"2-digit"}) + " · " + entries.filter(e=>!e._del).length + " jídel · váha: " + profile.vaha + "kg");
-
   } catch(e){
     console.warn("Sync chyba:", e.message);
     setSyncStatus("⚠️ " + e.message);
-    if(e.name === "AbortError"){
-      setSyncStatus("⏳ Server se probouzí…");
-      setTimeout(()=>doSync(), 5000);
-    }
   }
 }
 
+function syncWithServer(push={}, retry=false){ doSync(); }
 
-function testSync(username){ doSync(); }
+function saveSyncConfig(){
+  const username = (document.getElementById("sync-username")||{}).value?.trim();
+  if(!username){ setToast("Zadej uživatelské jméno"); return; }
+  localStorage.setItem("_sync_username", username);
+  profile = {...profile, syncUsername: username, backendUrl: BACKEND_URL};
+  sv("prof2", profile);
+  render();
+  doSync();
+}
 
 async function pushProfile(){
   const username = (localStorage.getItem("_sync_username")||"").trim();
   if(!username){ setToast("Nastav username"); return; }
-  setSyncStatus("⬆️ Nahrávám profil…");
-  // Nastav vysoký timestamp aby vyhrál nad vším
   profile._profileTs = Date.now();
   sv("prof2", profile);
   try {
     const r = await fetch(BACKEND_URL + "/sync", {
-      method: "POST",
-      headers: {"Content-Type":"application/json"},
-      body: JSON.stringify({
-        device_id: DEVICE_ID,
-        username: username,
-        profile: profile,
-        entries: {[TODAY()]: entries},
-        history: hist,
-        receptar: ls("saved_foods",[]),
-        aktivity: ls("act_log",[]),
-        weight_log: ls("weight_log",[])
-      })
+      method: "POST", headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({ device_id: DEVICE_ID, username, profile, entries: {[TODAY()]: entries}, history: hist, receptar: ls("saved_foods",[]), aktivity: ls("act_log",[]), weight_log: ls("weight_log",[]) })
     });
     if(!r.ok) throw new Error("HTTP "+r.status);
-    setSyncStatus("✅ Profil nahrán · váha: "+profile.vaha+"kg · API: "+(profile.geminiKey?"✓":"✗"));
+    setSyncStatus("✅ Profil nahrán · váha: "+profile.vaha+"kg");
     setToast("✅ Profil nahrán na server");
-  } catch(e) {
-    setToast("❌ "+e.message);
-  }
+  } catch(e) { setToast("❌ "+e.message); }
 }
 
 async function forceDownload(){
@@ -1998,55 +1658,23 @@ async function forceDownload(){
     const r = await fetch(BACKEND_URL + "/data/user_" + username.toLowerCase() + "?v=" + Date.now());
     if(!r.ok) throw new Error("HTTP "+r.status);
     const serverData = await r.json();
-
-    if(!serverData.profile || Object.keys(serverData.profile).length === 0){
-      setToast("⚠️ Server nemá žádný profil pro: " + username);
-      return;
-    }
-
+    if(!serverData.profile || Object.keys(serverData.profile).length === 0){ setToast("⚠️ Server nemá profil pro: " + username); return; }
     const localUsername = localStorage.getItem("_sync_username") || username;
-    // Zachovej lokální Gemini klíč pokud server nemá žádný
     const winningKey = serverData.profile.geminiKey || profile.geminiKey || "";
-
-    // Úplně přepiš lokální profil serverovým
-    profile = {
-      ...serverData.profile,
-      geminiKey: winningKey,
-      geminiKeyTs: serverData.profile.geminiKeyTs || profile.geminiKeyTs || 0,
-      backendUrl: BACKEND_URL,
-      syncUsername: localUsername,
-      // Nastav timestamp o 1ms do budoucnosti aby vyhrál při dalším syncu
-      _profileTs: (serverData.profile._profileTs || Date.now()) + 1,
-    };
+    profile = { ...serverData.profile, geminiKey: winningKey, geminiKeyTs: serverData.profile.geminiKeyTs || profile.geminiKeyTs || 0, backendUrl: BACKEND_URL, syncUsername: localUsername, _profileTs: (serverData.profile._profileTs || Date.now()) + 1 };
     sv("prof2", profile);
     if(profile.fontSize) applyFontSize(profile.fontSize);
-
-    // Přepiš weight_log a aktivity
     if(serverData.weight_log && serverData.weight_log.length) sv("weight_log", serverData.weight_log);
     if(serverData.aktivity && serverData.aktivity.length) sv("act_log", serverData.aktivity);
-    if(serverData.history) { hist = serverData.history; sv("hist2", hist); }
-
-    // Vynutit kompletní reload UI
+    if(serverData.history){ hist = serverData.history; sv("hist2", hist); }
     render();
-    // Prohlížeč si pamatuje staré hodnoty v inputech - přepiš je explicitně
     setTimeout(()=>{
-      ["vyska","vaha","cilVaha","vek"].forEach(key=>{
-        const el = document.getElementById("prof-inp-"+key);
-        if(el){ el.value = ""; el.value = profile[key] || ""; }
-      });
-      const ki = document.getElementById("gemini-key-inp");
-      if(ki){ ki.value = ""; ki.value = profile.geminiKey || ""; }
-      const su = document.getElementById("sync-username");
-      if(su){ su.value = ""; su.value = profile.syncUsername || ""; }
-      const vi = document.querySelector("input[onblur*='vodaCil']");
-      if(vi){ vi.value = ""; vi.value = profile.vodaCil || Math.round((profile.vaha||80)*35); }
+      ["vyska","vaha","cilVaha","vek"].forEach(key=>{ const el=document.getElementById("prof-inp-"+key); if(el){el.value="";el.value=profile[key]||"";} });
+      const ki=document.getElementById("gemini-key-inp"); if(ki){ki.value="";ki.value=profile.geminiKey||"";}
     }, 100);
-
-    setToast("✅ Staženo · váha: " + profile.vaha + "kg · API: " + (profile.geminiKey ? "✓" : "✗"));
+    setToast("✅ Staženo · váha: " + profile.vaha + "kg");
     setSyncStatus("📥 Staženo ze serveru · " + new Date().toLocaleTimeString("cs-CZ",{hour:"2-digit",minute:"2-digit"}));
-  } catch(e) {
-    setToast("❌ forceDownload: " + e.message);
-  }
+  } catch(e) { setToast("❌ forceDownload: " + e.message); }
 }
 
 async function debugProfile(){
@@ -2059,26 +1687,9 @@ async function debugProfile(){
     const lp = profile;
     const sw = (data.weight_log||[]).slice(-3).map(e=>e.d+":"+e.w+"kg").join(", ")||"prázdný";
     const lw = ls("weight_log",[]).slice(-3).map(e=>e.d+":"+e.w+"kg").join(", ")||"prázdný";
-    const msg = [
-      "=== SERVER PROFIL ===",
-      "váha: " + sp.vaha,
-      "výška: " + sp.vyska,
-      "geminiKey: " + (sp.geminiKey ? sp.geminiKey.slice(0,8)+"..." : "prázdný"),
-      "profileTs: " + new Date(sp._profileTs||0).toLocaleString("cs-CZ"),
-      "weight_log (poslední 3): " + sw,
-      "=== LOKÁLNÍ PROFIL ===",
-      "váha: " + lp.vaha,
-      "výška: " + lp.vyska,
-      "geminiKey: " + (lp.geminiKey ? lp.geminiKey.slice(0,8)+"..." : "prázdný"),
-      "profileTs: " + (lp._profileTs || 0),
-    ].join("\n");
-    alert(msg);
-  } catch(e) {
-    alert("Chyba: " + e.message);
-  }
+    alert(["=== SERVER PROFIL ===","váha: "+sp.vaha,"výška: "+sp.vyska,"geminiKey: "+(sp.geminiKey?sp.geminiKey.slice(0,8)+"...":"prázdný"),"profileTs: "+new Date(sp._profileTs||0).toLocaleString("cs-CZ"),"weight_log: "+sw,"=== LOKÁLNÍ PROFIL ===","váha: "+lp.vaha,"výška: "+lp.vyska,"geminiKey: "+(lp.geminiKey?lp.geminiKey.slice(0,8)+"...":"prázdný"),"profileTs: "+(lp._profileTs||0)].join("\n"));
+  } catch(e) { alert("Chyba: " + e.message); }
 }
-function syncWithServer(push={}, retry=false){ doSync(); }
-// scheduleSync defined below with dirty tracking
 
 // ── EAN Scanner ───────────────────────────────────────────────────────────────
 let _scanStream=null;
@@ -2108,12 +1719,7 @@ async function startBarcodeDetection(){
   while(_scanStream && vid.readyState>=2){
     try{
       const codes=await detector.detect(vid);
-      if(codes.length){
-        _scanActive=false;
-        closeScanner(); openAdd(); setMode("ean");
-        lookupBarcode(codes[0].rawValue);
-        return;
-      }
+      if(codes.length){ _scanActive=false; closeScanner(); openAdd(); setMode("ean"); lookupBarcode(codes[0].rawValue); return; }
     }catch(_){}
     await new Promise(r=>setTimeout(r,300));
   }
@@ -2127,7 +1733,6 @@ async function handleEan(){
 
 async function lookupBarcode(code){
   clearMsg();
-  const statusEl=document.getElementById("add-err");
   try{
     showErr("Hledám produkt…");
     const r=await fetch(`https://world.openfoodfacts.org/api/v0/product/${code}.json`);
@@ -2154,23 +1759,54 @@ async function lookupBarcode(code){
   }catch(e){showErr("Chyba: "+e.message);}
 }
 
+// ── AUTO-ROLLOVER: přesuň stará jídla do historie automaticky ────────────────
+function autoRollover() {
+  const today = TODAY();
+  let changed = false;
+  const keys = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith('ent_') && k !== 'ent_' + today) {
+      keys.push(k);
+    }
+  }
+  keys.forEach(key => {
+    const date = key.replace('ent_', '');
+    // Jen validní datum YYYY-MM-DD
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+    try {
+      const dayEntries = JSON.parse(localStorage.getItem(key) || '[]');
+      const valid = dayEntries.filter(e => !e._del);
+      if (valid.length > 0 && !hist[date]) {
+        hist[date] = valid;
+        changed = true;
+      }
+      // Smaž starý klíč – data jsou bezpečně v hist
+      localStorage.removeItem(key);
+    } catch (_) {}
+  });
+  if (changed) {
+    sv('hist2', hist);
+  }
+}
+
 // ── Spuštění ──────────────────────────────────────────────────────────────────
-// Obnov sync username z odděleného úložiště
 const _savedUsername = localStorage.getItem("_sync_username");
 if(_savedUsername) profile.syncUsername = _savedUsername;
-// Pokud profil nemá timestamp, nastav ho teď
-if(!profile._profileTs){ profile._profileTs = 1; sv("prof2", profile); } // timestamp=1 = výchozí profil, server vyhraje
+if(!profile._profileTs){ profile._profileTs = 1; sv("prof2", profile); }
 if(profile.fontSize) applyFontSize(profile.fontSize);
 setTimeout(()=>{const s=document.getElementById("splash");if(s&&s.style.display!=="none"){s.style.opacity=0;setTimeout(()=>s.style.display="none",400);render();}},5000);
-loadFoodDB().then(()=>{ render(); return syncWithServer({}); }).catch(err=>{console.error(err);render();});
+
+// ← OPRAVA: autoRollover se volá před načtením DB a renderem
+autoRollover();
+loadFoodDB().then(()=>{ render(); return doSync(); }).catch(err=>{console.error(err);render();});
 if(profile.notifEnabled) scheduleNotification();
 
-// ── Auto-sync každých 30 sekund, jen pokud jsou změny ──────────────────────
-let _dirty = false; // true = jsou lokální změny které ještě nebyly odeslány
-let _lastSyncHash = ""; // hash posledního odeslaného stavu
+// ── Auto-sync ─────────────────────────────────────────────────────────────────
+let _dirty = false;
+let _lastSyncHash = "";
 
 function _stateHash(){
-  // Rychlý otisk aktuálního stavu - porovnáme s posledním odeslaným
   const e = entries.filter(e=>!e._del).length;
   const p = (profile._profileTs||0) + "|" + (profile.vaha||0) + "|" + (profile.geminiKey||"").slice(0,8);
   const h = Object.keys(hist).length;
@@ -2179,9 +1815,7 @@ function _stateHash(){
   return e+"|"+p+"|"+h+"|"+w+"|"+a;
 }
 
-function markDirty(){
-  _dirty = true;
-}
+function markDirty(){ _dirty = true; }
 
 function scheduleSync(){
   clearTimeout(syncTimeout);
@@ -2193,26 +1827,28 @@ setInterval(()=>{
   const username = (localStorage.getItem("_sync_username")||"").trim();
   if(!username) return;
   const hash = _stateHash();
-  if(_dirty || hash !== _lastSyncHash){
-    _dirty = false;
-    _lastSyncHash = hash;
-    doSync();
-  }
-  // I bez změn jednou za 5 minut stáhneme ze serveru (jiné zařízení mohlo přidat data)
+  if(_dirty || hash !== _lastSyncHash){ _dirty = false; _lastSyncHash = hash; doSync(); }
 }, 30000);
 
-// Každých 5 minut force-stáhni ze serveru (zachytí změny z druhého zařízení)
 setInterval(()=>{
   const username = (localStorage.getItem("_sync_username")||"").trim();
   if(!username) return;
   doSync();
 }, 5 * 60 * 1000);
 
-// Force update service workeru při každém načtení
 if('serviceWorker' in navigator){
-  navigator.serviceWorker.getRegistrations().then(regs=>{
-    regs.forEach(reg=>reg.update());
-  });
+  navigator.serviceWorker.getRegistrations().then(regs=>{ regs.forEach(reg=>reg.update()); });
+}
+
+function applyFontSize(size){
+  const scale = parseFloat(size)/1.0;
+  document.documentElement.style.setProperty("--fs-xs",   (10*scale)+"px");
+  document.documentElement.style.setProperty("--fs-sm",   (12*scale)+"px");
+  document.documentElement.style.setProperty("--fs-base", (14*scale)+"px");
+  document.documentElement.style.setProperty("--fs-md",   (15*scale)+"px");
+  document.documentElement.style.setProperty("--fs-lg",   (16*scale)+"px");
+  document.documentElement.style.setProperty("--fs-xl",   (18*scale)+"px");
+  document.documentElement.style.setProperty("--fs-xxl",  (24*scale)+"px");
 }
 
 // ── Denní report ──────────────────────────────────────────────────────────────
@@ -2220,22 +1856,15 @@ function showDailyReport(date){
   const d = date || TODAY();
   const items = d === TODAY() ? entries.filter(e=>!e._del) : (hist[d]||[]);
   const tg = targets();
-
   const kcal = items.reduce((a,e)=>a+(e.kcal||0),0);
   const b = items.reduce((a,e)=>a+(e.b||0),0);
   const s = items.reduce((a,e)=>a+(e.s||0),0);
   const t = items.reduce((a,e)=>a+(e.t||0),0);
   const vl = items.reduce((a,e)=>a+(e.vl||0),0);
   const voda = items.filter(e=>e.isWater||isLiquid(e.jidlo)).reduce((a,e)=>a+(e.porce_g||0),0);
-
-  // Seskup podle slotu
   const bySlot = {};
   items.forEach(e=>{ if(!bySlot[e.slot])bySlot[e.slot]=[]; bySlot[e.slot].push(e); });
-
-  // Sestav text reportu
-  let text = `📋 DENNÍ REPORT — ${d}\n`;
-  text += `${"─".repeat(40)}\n`;
-
+  let text = `📋 DENNÍ REPORT — ${d}\n${"─".repeat(40)}\n`;
   SLOTS.forEach(slot=>{
     const slotItems = bySlot[slot];
     if(!slotItems||!slotItems.length) return;
@@ -2243,31 +1872,19 @@ function showDailyReport(date){
     text += `\n🍽 ${slot.toUpperCase()} (${slotKcal} kcal)\n`;
     slotItems.forEach(e=>{
       const liquid = e.isWater||isLiquid(e.jidlo);
-      const unit = liquid ? "ml" : "g";
-      text += `  • ${e.jidlo}\n`;
-      text += `    ${e.porce_g}${unit}`;
-      text += ` · ${Math.round(e.kcal)} kcal`;
-      text += ` · B:${(e.b||0).toFixed(1)}g`;
-      text += ` · S:${(e.s||0).toFixed(1)}g`;
-      text += ` · T:${(e.t||0).toFixed(1)}g`;
+      text += `  • ${e.jidlo}\n    ${e.porce_g}${liquid?"ml":"g"} · ${Math.round(e.kcal)} kcal · B:${(e.b||0).toFixed(1)}g · S:${(e.s||0).toFixed(1)}g · T:${(e.t||0).toFixed(1)}g`;
       if(e.vl) text += ` · Vl:${(e.vl).toFixed(1)}g`;
       text += "\n";
     });
   });
-
-  text += `\n${"─".repeat(40)}\n`;
-  text += `📊 CELKEM\n`;
-  text += `  Kalorie:   ${Math.round(kcal)} / ${tg.cilKcal} kcal`;
-  text += ` (${Math.round(kcal/tg.cilKcal*100)}%)\n`;
+  text += `\n${"─".repeat(40)}\n📊 CELKEM\n`;
+  text += `  Kalorie:   ${Math.round(kcal)} / ${tg.cilKcal} kcal (${Math.round(kcal/tg.cilKcal*100)}%)\n`;
   text += `  Bílkoviny: ${b.toFixed(1)} / ${tg.protein} g\n`;
   text += `  Sacharidy: ${s.toFixed(1)} / ${tg.sacharidy} g\n`;
   text += `  Tuky:      ${t.toFixed(1)} / ${tg.tuky} g\n`;
   text += `  Vláknina:  ${vl.toFixed(1)} / ${tg.vlaknina} g\n`;
   text += `  Tekutiny:  ${Math.round(voda)} / ${tg.voda} ml\n`;
-  text += `\n📋 Počet jídel: ${items.length}\n`;
-  text += `💡 Generováno aplikací Kalorie AI`;
-
-  // Zobraz modal
+  text += `\n📋 Počet jídel: ${items.length}\n💡 Generováno aplikací Kalorie AI`;
   const modal = document.getElementById("report-modal");
   const textarea = document.getElementById("report-text");
   const title = document.getElementById("report-title");
@@ -2277,44 +1894,28 @@ function showDailyReport(date){
 }
 
 function showReportPicker(){
-  // Zobraz seznam dostupných dnů z historie
   const days = Object.keys(hist).sort((a,b)=>b.localeCompare(a));
   if(!days.length){ showDailyReport(); return; }
   const day = prompt("Zadej datum (YYYY-MM-DD):\n\nDostupné dny:\n" + [TODAY(),...days].slice(0,10).join("\n"), TODAY());
   if(day) showDailyReport(day);
 }
 
-function closeReport(){
-  const m = document.getElementById("report-modal");
-  if(m) m.style.display = "none";
-}
+function closeReport(){ const m=document.getElementById("report-modal"); if(m)m.style.display="none"; }
 
 function copyReport(){
-  const ta = document.getElementById("report-text");
-  if(!ta) return;
-  ta.select();
-  ta.setSelectionRange(0, 99999);
-  try {
-    navigator.clipboard.writeText(ta.value).then(()=>setToast("✓ Zkopírováno!")).catch(()=>{document.execCommand("copy");setToast("✓ Zkopírováno!");});
-  } catch(e) {
-    document.execCommand("copy");
-    setToast("✓ Zkopírováno!");
-  }
+  const ta=document.getElementById("report-text"); if(!ta)return;
+  ta.select(); ta.setSelectionRange(0,99999);
+  try{ navigator.clipboard.writeText(ta.value).then(()=>setToast("✓ Zkopírováno!")).catch(()=>{document.execCommand("copy");setToast("✓ Zkopírováno!");}); }
+  catch(e){ document.execCommand("copy"); setToast("✓ Zkopírováno!"); }
 }
 
 function downloadReport(){
-  const ta = document.getElementById("report-text");
-  if(!ta) return;
-  const blob = new Blob([ta.value], {type:"text/plain;charset=utf-8"});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "kalorie-report-" + (TODAY()) + ".txt";
-  a.click();
-  URL.revokeObjectURL(url);
-  setToast("✓ Staženo!");
+  const ta=document.getElementById("report-text"); if(!ta)return;
+  const blob=new Blob([ta.value],{type:"text/plain;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a"); a.href=url; a.download="kalorie-report-"+TODAY()+".txt"; a.click();
+  URL.revokeObjectURL(url); setToast("✓ Staženo!");
 }
-
 </script>
 
 <!-- REPORT MODAL -->
