@@ -1018,6 +1018,25 @@ function render(){
             <button onclick="showReportPicker()" style="flex:1;padding:12px;background:var(--surface);border:1px solid #a5b4fc;border-radius:10px;color:#6366f1;font-weight:700;font-size:13px;cursor:pointer">📅 Jiný den</button>
           </div>
         </div>
+
+        <div style="padding:14px;background:var(--surface);border-radius:12px;border:1px solid var(--border)">
+          <div style="font-weight:700;font-size:13px;margin-bottom:4px">🔀 Proxy URL <span style="font-weight:400;color:var(--muted)">(volitelné – pro Gemini AI)</span></div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:10px;line-height:1.6">Pro AI z GitHub Pages potřebuješ Cloudflare Worker proxy.</div>
+          <input class="inp" type="text" id="proxy-url-inp" placeholder="https://tvuj-worker.workers.dev" style="margin-bottom:8px;font-size:13px" autocomplete="off" autocapitalize="off" spellcheck="false"/>
+          <div style="display:flex;gap:8px">
+            <button onclick="saveProxyUrl()" style="flex:1;padding:11px;background:linear-gradient(135deg,#0f766e,#0d9488);border:none;border-radius:10px;color:#fff;font-weight:700;font-size:13px;cursor:pointer">💾 Uložit proxy</button>
+            ${profile.proxyUrl?`<button onclick="clearProxy()" style="padding:11px 14px;background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;color:#ef4444;font-weight:600;font-size:13px;cursor:pointer">× Smazat</button>`:""}
+          </div>
+        </div>
+
+        <div style="padding:14px;background:var(--surface);border-radius:12px;border:1px solid var(--border)">
+          <div style="font-weight:700;font-size:13px;margin-bottom:10px">🔤 Velikost písma</div>
+          <div style="display:flex;gap:6px">
+            ${[[0.85,"Malé"],[1.0,"Normální"],[1.15,"Větší"],[1.3,"Velké"]].map(([size,label])=>`
+              <button onclick="setFontSize(${size})" style="flex:1;padding:10px 4px;border:2px solid ${(profile.fontSize||1.0)==size?'#6366f1':'var(--border)'};border-radius:10px;background:${(profile.fontSize||1.0)==size?'#eff6ff':'var(--surface)'};color:${(profile.fontSize||1.0)==size?'#6366f1':'var(--muted)'};font-weight:${(profile.fontSize||1.0)==size?700:500};font-size:${size*11}px;cursor:pointer;transition:all .2s">${label}</button>
+            `).join("")}
+          </div>
+        </div>
       </div>`;
     }
 
@@ -1105,6 +1124,8 @@ function render(){
 
   const keyInp = document.getElementById("gemini-key-inp");
   if(keyInp && profile.geminiKey) keyInp.value = profile.geminiKey;
+  const proxyInp = document.getElementById("proxy-url-inp");
+  if(proxyInp && profile.proxyUrl) proxyInp.value = profile.proxyUrl;
   const syncUsernameInp = document.getElementById("sync-username");
   if(syncUsernameInp && profile.syncUsername) syncUsernameInp.value = profile.syncUsername;
 }
@@ -1127,6 +1148,12 @@ function entryHTML(e){ if(e._del) return "";
       <span style="color:var(--muted);font-size:12px">${open?"▲":"▼"}</span>
     </div>
     ${open?`<div style="padding:0 14px 12px" onclick="event.stopPropagation()">
+      <div style="margin-bottom:10px">
+        <div style="font-size:11px;color:var(--muted);font-weight:600;margin-bottom:6px">KDY JSEM TO JEDL</div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap">
+          ${SLOTS.map(s=>`<button onclick="moveEntry(${e.id},'${s}')" style="padding:7px 12px;border-radius:20px;font-size:12px;cursor:pointer;border:2px solid ${s===e.slot?'#6366f1':'var(--border)'};background:${s===e.slot?'#6366f1':'var(--surface)'};color:${s===e.slot?'#fff':'var(--muted)'};font-weight:${s===e.slot?700:400};transition:all .15s">${s}</button>`).join("")}
+        </div>
+      </div>
       <div style="background:var(--surface);border-radius:10px;padding:10px 12px;margin-bottom:8px">
         <div style="font-size:11px;color:var(--muted);font-weight:600;margin-bottom:6px">UPRAVIT GRAMÁŽ</div>
         <div style="display:flex;gap:8px;align-items:center">
@@ -1135,12 +1162,6 @@ function entryHTML(e){ if(e._del) return "";
             onkeydown="if(event.key==='Enter')applyGram(${e.id})"/>
           <span style="color:var(--muted);font-size:13px">${(e.isWater||isLiquid(e.jidlo))?"ml":"g"}</span>
           <button onclick="applyGram(${e.id})" style="padding:8px 14px;background:#6366f1;border:none;border-radius:8px;color:#fff;font-weight:700;cursor:pointer;font-size:13px">OK</button>
-        </div>
-      </div>
-      <div style="margin-bottom:8px">
-        <div style="font-size:11px;color:var(--muted);font-weight:600;margin-bottom:4px">PŘESUNOUT DO</div>
-        <div style="display:flex;gap:5px;flex-wrap:wrap">
-          ${SLOTS.map(s=>`<button onclick="moveEntry(${e.id},'${s}')" style="padding:5px 10px;border-radius:20px;font-size:11px;cursor:pointer;border:1px solid ${s===e.slot?'#6366f1':'var(--border)'};background:${s===e.slot?'#eff6ff':'var(--surface)'};color:${s===e.slot?'#6366f1':'var(--muted)'};font-weight:${s===e.slot?700:400}">${s}</button>`).join("")}
         </div>
       </div>
       <div style="display:flex;gap:8px">
@@ -1523,6 +1544,7 @@ let syncTimeout = null;
 async function doSync(){
   const username = (localStorage.getItem("_sync_username") || profile.syncUsername || "").trim();
   if(!username){ return; }
+  setToast("🔄 Synchronizuji data…");
   const today = TODAY();
   try {
     const getR = await fetch(BACKEND_URL + "/data/user_" + username.toLowerCase());
@@ -1626,10 +1648,11 @@ function syncWithServer(push={}, retry=false){ doSync(); }
 
 function saveSyncConfig(){
   const username = (document.getElementById("sync-username")||{}).value?.trim();
-  if(!username){ setToast("Zadej uživatelské jméno"); return; }
+  if(!username){ setToast("⚠️ Zadej uživatelské jméno"); return; }
   localStorage.setItem("_sync_username", username);
   profile = {...profile, syncUsername: username, backendUrl: BACKEND_URL};
   sv("prof2", profile);
+  setToast("✅ Uživatelské jméno uloženo · synchronizuji…");
   render();
   doSync();
 }
@@ -1679,16 +1702,42 @@ async function forceDownload(){
 
 async function debugProfile(){
   const username = (localStorage.getItem("_sync_username")||"").trim();
-  if(!username){ setToast("Nastav username"); return; }
+  if(!username){ setToast("⚠️ Nastav username"); return; }
+  setToast("🔍 Načítám debug info…");
   try {
     const r = await fetch(BACKEND_URL + "/data/user_" + username.toLowerCase() + "?v=" + Date.now());
     const data = await r.json();
     const sp = data.profile || {};
     const lp = profile;
     const sw = (data.weight_log||[]).slice(-3).map(e=>e.d+":"+e.w+"kg").join(", ")||"prázdný";
-    const lw = ls("weight_log",[]).slice(-3).map(e=>e.d+":"+e.w+"kg").join(", ")||"prázdný";
+    const msg = [
+      "SERVER: váha="+sp.vaha+"kg výška="+sp.vyska+"cm",
+      "SERVER: geminiKey="+(sp.geminiKey?sp.geminiKey.slice(0,8)+"...":"∅"),
+      "SERVER: profileTs="+new Date(sp._profileTs||0).toLocaleString("cs-CZ"),
+      "SERVER: weight_log="+sw,
+      "LOKÁL: váha="+lp.vaha+"kg výška="+lp.vyska+"cm",
+      "LOKÁL: geminiKey="+(lp.geminiKey?lp.geminiKey.slice(0,8)+"...":"∅"),
+      "LOKÁL: profileTs="+(lp._profileTs||0),
+    ].join(" | ");
+    setToast("🔍 "+msg.slice(0,120));
     alert(["=== SERVER PROFIL ===","váha: "+sp.vaha,"výška: "+sp.vyska,"geminiKey: "+(sp.geminiKey?sp.geminiKey.slice(0,8)+"...":"prázdný"),"profileTs: "+new Date(sp._profileTs||0).toLocaleString("cs-CZ"),"weight_log: "+sw,"=== LOKÁLNÍ PROFIL ===","váha: "+lp.vaha,"výška: "+lp.vyska,"geminiKey: "+(lp.geminiKey?lp.geminiKey.slice(0,8)+"...":"prázdný"),"profileTs: "+(lp._profileTs||0)].join("\n"));
-  } catch(e) { alert("Chyba: " + e.message); }
+  } catch(e) { setToast("❌ Debug selhal: " + e.message); }
+}
+
+function saveProxyUrl(){
+  const inp=document.getElementById("proxy-url-inp"); if(!inp)return;
+  const url=inp.value.trim().replace(/\/$/,"");
+  profile={...profile,proxyUrl:url}; sv("prof2",profile);
+  setToast(url?"✅ Proxy URL uložena!":"🗑 Proxy URL smazána");
+  render();
+}
+function clearProxy(){ profile={...profile,proxyUrl:""}; sv("prof2",profile); setToast("🗑 Proxy URL smazána"); render(); }
+function setFontSize(size){
+  profile={...profile,fontSize:size}; sv("prof2",profile);
+  applyFontSize(size);
+  const labels={0.85:"Malé",1.0:"Normální",1.15:"Větší",1.3:"Velké"};
+  setToast("🔤 Velikost písma: "+(labels[size]||size));
+  render();
 }
 
 // ── EAN Scanner ───────────────────────────────────────────────────────────────
